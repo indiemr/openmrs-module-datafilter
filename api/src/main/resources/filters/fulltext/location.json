@@ -16,5 +16,18 @@
                 "name" : "patientIds"
             }
         ]
+    },
+    {
+        "name" : "datafilter_locationBasedDrugFullTextFilter",
+        "targetClasses" : [
+            "org.openmrs.Drug"
+        ],
+        "implClass" : "org.openmrs.module.datafilter.impl.DrugIdFullTextFilter",
+        "cacheMode" : "NONE",
+        "parameters" : [
+            {
+                "name" : "hiddenDrugIds"
+            }
+        ]
     }
 ]

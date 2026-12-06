@@ -18,6 +18,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import org.openmrs.Drug;
 import org.openmrs.Location;
 import org.openmrs.Patient;
 import org.openmrs.module.datafilter.DataFilterConstants;
@@ -70,6 +71,8 @@ public final class ImplConstants {
 	public static final String LOCATION_BASED_FILTER_NAME_RELATIONSHIP = LOCATION_BASED_FILTER_NAME_PREFIX
 	        + "RelationshipFilter";
 	
+	public static final String LOCATION_BASED_FILTER_NAME_DRUG = LOCATION_BASED_FILTER_NAME_PREFIX + "DrugFilter";
+	
 	public static final String LOCATION_FILTER_NAME = MODULE_ID + "_locationFilter";
 	
 	public static final String PROGRAM_BASED_FILTER_NAME_USER = PROGRAM_BASED_FILTER_NAME_PREFIX + "UserFilter";
@@ -95,7 +98,8 @@ public final class ImplConstants {
 	    LOCATION_BASED_FILTER_NAME_USER, LOCATION_BASED_FILTER_NAME_PROVIDER, LOCATION_FILTER_NAME,
 	    LOCATION_BASED_FILTER_NAME_DIAGNOSIS, LOCATION_BASED_FILTER_NAME_CONDITION, LOCATION_BASED_FILTER_NAME_APPOINTMENT,
 	    LOCATION_BASED_FILTER_NAME_APPOINTMENT_SERVICE, LOCATION_BASED_FILTER_NAME_APPOINTMENT_UNAVAILABILITY,
-	    LOCATION_BASED_FILTER_NAME_ORDER, LOCATION_BASED_FILTER_NAME_RELATIONSHIP).collect(Collectors.toSet());
+	    LOCATION_BASED_FILTER_NAME_ORDER, LOCATION_BASED_FILTER_NAME_RELATIONSHIP, LOCATION_BASED_FILTER_NAME_DRUG)
+	        .collect(Collectors.toSet());
 	
 	public static final Set<String> PROGRAM_BASED_FILTER_NAMES = Stream
 	        .of(PROGRAM_BASED_FILTER_NAME_USER, PROGRAM_BASED_FILTER_NAME_PROVIDER).collect(Collectors.toSet());
@@ -118,11 +122,25 @@ public final class ImplConstants {
 	public static final String LOCATION_BASED_FULL_TEXT_FILTER_NAME_PATIENT = MODULE_ID
 	        + "_locationBasedPatientFullTextFilter";
 	
+	public static final String LOCATION_BASED_FULL_TEXT_FILTER_NAME_DRUG = MODULE_ID + "_locationBasedDrugFullTextFilter";
+	
+	public static final String PARAM_NAME_HIDDEN_DRUG_IDS = "hiddenDrugIds";
+	
 	public final static String BASIS_IDS_PLACEHOLDER = ":" + PARAM_NAME_BASIS_IDS;
 	
 	public static final String PERSON_ID_QUERY = "SELECT DISTINCT entity_identifier FROM " + DataFilterConstants.MODULE_ID
 	        + "_entity_basis_map WHERE entity_type = '" + Patient.class.getName() + "' AND basis_type = '"
 	        + Location.class.getName() + "' AND basis_identifier IN (" + BASIS_IDS_PLACEHOLDER + ")";
+	
+	/**
+	 * Drugs linked to any basis, excluding those linked to one of the user's locations, i.e. the drugs
+	 * the user must not see. Unlinked drugs are global and are never returned.
+	 */
+	public static final String INACCESSIBLE_DRUG_ID_QUERY = "SELECT DISTINCT entity_identifier FROM "
+	        + DataFilterConstants.MODULE_ID + "_entity_basis_map WHERE entity_type = '" + Drug.class.getName()
+	        + "' AND entity_identifier NOT IN (SELECT entity_identifier FROM " + DataFilterConstants.MODULE_ID
+	        + "_entity_basis_map WHERE entity_type = '" + Drug.class.getName() + "' AND basis_type = '"
+	        + Location.class.getName() + "' AND basis_identifier IN (" + BASIS_IDS_PLACEHOLDER + "))";
 	
 	public static final String GP_LOCATION_BASED_FILTER_NAME_ENCOUNTER = LOCATION_BASED_FILTER_NAME_ENCOUNTER + DISABLED;
 	
@@ -141,6 +159,8 @@ public final class ImplConstants {
 	public static final String GP_LOCATION_BASED_FILTER_NAME_RELATIONSHIP = LOCATION_BASED_FILTER_NAME_RELATIONSHIP
 	        + DISABLED;
 	
+	public static final String GP_LOCATION_BASED_FILTER_NAME_DRUG = LOCATION_BASED_FILTER_NAME_DRUG + DISABLED;
+	
 	public static final String GP_LOCATION_BASED_FILTER_NAME_PATIENT = LOCATION_BASED_FILTER_NAME_PATIENT + DISABLED;
 	
 	public static final String GP_LOCATION_BASED_FILTER_NAME_APPOINTMENT = LOCATION_BASED_FILTER_NAME_APPOINTMENT + DISABLED;
@@ -154,6 +174,9 @@ public final class ImplConstants {
 	public static final String GP_LOCATION_BASED_FILTER_NAME_ORDER = LOCATION_BASED_FILTER_NAME_ORDER + DISABLED;
 	
 	public static final String GP_LOCATION_BASED_FULL_TEXT_FILTER_PATIENT = LOCATION_BASED_FULL_TEXT_FILTER_NAME_PATIENT
+	        + DISABLED;
+	
+	public static final String GP_LOCATION_BASED_FULL_TEXT_FILTER_DRUG = LOCATION_BASED_FULL_TEXT_FILTER_NAME_DRUG
 	        + DISABLED;
 	
 	public static final String GP_LOCATION_FILTER_NAME = LOCATION_FILTER_NAME + DISABLED;

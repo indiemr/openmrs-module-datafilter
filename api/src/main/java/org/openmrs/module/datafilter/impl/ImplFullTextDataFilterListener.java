@@ -41,7 +41,8 @@ public class ImplFullTextDataFilterListener implements DataFilterListener {
 	
 	@Override
 	public boolean supports(String filterName) {
-		return ImplConstants.LOCATION_BASED_FULL_TEXT_FILTER_NAME_PATIENT.equals(filterName);
+		return ImplConstants.LOCATION_BASED_FULL_TEXT_FILTER_NAME_PATIENT.equals(filterName)
+		        || ImplConstants.LOCATION_BASED_FULL_TEXT_FILTER_NAME_DRUG.equals(filterName);
 	}
 	
 	@Override
@@ -50,6 +51,11 @@ public class ImplFullTextDataFilterListener implements DataFilterListener {
 			log.trace("Skipping enabling of filters for super user");
 			
 			return false;
+		}
+		
+		if (ImplConstants.LOCATION_BASED_FULL_TEXT_FILTER_NAME_DRUG.equals(filterContext.getFilterName())) {
+			filterContext.setParameter(ImplConstants.PARAM_NAME_HIDDEN_DRUG_IDS, AccessUtil.getInaccessibleDrugIds());
+			return true;
 		}
 		
 		Collection<String> personIds = AccessUtil.getAccessiblePersonIds(Location.class);
