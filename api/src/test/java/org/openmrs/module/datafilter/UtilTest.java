@@ -117,12 +117,12 @@ public class UtilTest {
 	
 	@Test
 	public void loadHibernateFilterRegistrations_shouldLoadAllHibernateFilterRegistrations() {
-		assertEquals(22, Util.getHibernateFilterRegistrations().size());
+		assertEquals(23, Util.getHibernateFilterRegistrations().size());
 	}
 	
 	@Test
 	public void loadFullTextFilterRegistrations_shouldLoadAllFullTextFilterRegistrations() {
-		assertEquals(1, Util.getFullTextFilterRegistrations().size());
+		assertEquals(2, Util.getFullTextFilterRegistrations().size());
 	}
 	
 	@Test

@@ -85,6 +85,25 @@ public class AccessUtil {
 	}
 	
 	/**
+	 * Gets the ids of drugs linked to locations the authenticated user can't access. Drugs with no link
+	 * are global and are never included.
+	 *
+	 * @return a set of drug ids to hide from the user
+	 */
+	public static Set<String> getInaccessibleDrugIds() {
+		Collection<String> basisIds = getAssignedBasisIds(Location.class);
+		if (basisIds.isEmpty()) {
+			//No location assigned, ids are all > 0 so every linked drug gets hidden
+			basisIds = Collections.singleton("-1");
+		}
+		
+		String query = ImplConstants.INACCESSIBLE_DRUG_ID_QUERY.replace(ImplConstants.BASIS_IDS_PLACEHOLDER,
+		    String.join(",", basisIds));
+		
+		return executeQuery(query).stream().map(row -> row.get(0).toString()).collect(Collectors.toSet());
+	}
+	
+	/**
 	 * Gets the collection of basis ids for all the bases the authenticated user is granted access to
 	 * that match the specified basis type.
 	 *

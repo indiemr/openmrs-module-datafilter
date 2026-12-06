@@ -54,6 +54,11 @@
         <description>Any user with this privilege bypasses all configured data filters</description>
     </privilege>
      -->
+    <advice>
+        <point>org.openmrs.api.ConceptService</point>
+        <class>org.openmrs.module.datafilter.impl.DrugLocationLinkingAdvice</class>
+    </advice>
+
     <!-- Global properties -->
     <globalProperty>
         <property>${project.parent.artifactId}.runInStrictMode</property>

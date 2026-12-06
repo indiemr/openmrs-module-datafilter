@@ -79,4 +79,27 @@
         </createIndex>
     </changeSet>
 
+    <changeSet id="${project.parent.artifactId}-20261206-1500" author="indiemr" dbms="mysql">
+        <comment>
+            Backfill: link drugs created before the drug filter existed to their creator's location(s).
+            Drugs by users without a location mapping (daemon, superusers) stay unlinked, i.e. global.
+            Drugs already linked are skipped.
+        </comment>
+        <sql>
+            INSERT INTO ${project.parent.artifactId}_entity_basis_map
+                (entity_identifier, entity_type, basis_identifier, basis_type, creator, date_created, uuid)
+            SELECT d.drug_id, 'org.openmrs.Drug', um.basis_identifier, 'org.openmrs.Location', 1, NOW(), UUID()
+            FROM drug d
+            JOIN ${project.parent.artifactId}_entity_basis_map um
+                ON um.entity_type = 'org.openmrs.User'
+                AND um.basis_type = 'org.openmrs.Location'
+                AND um.entity_identifier = d.creator
+            WHERE NOT EXISTS (
+                SELECT 1 FROM ${project.parent.artifactId}_entity_basis_map x
+                WHERE x.entity_type = 'org.openmrs.Drug'
+                AND x.entity_identifier = d.drug_id
+            )
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>

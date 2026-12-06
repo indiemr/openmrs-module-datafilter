@@ -53,6 +53,7 @@
     <privilege privilege="Get Locations" description="Can View Locations" uuid="ge80cb6d-c291-46c8-8d3a-96dc33d188fc" />
     <privilege privilege="Get Encounter Types" description="Can View Encounter Types" uuid="2327400d-4ff4-4663-a177-28ffe9d5f780" />
     <privilege privilege="Get Relationships" description="Can View Relationships" uuid="3427400d-4ff4-4663-a177-28ffe9d5f780" />
+    <privilege privilege="Get Concepts" description="Can View Concepts" uuid="4527400d-4ff4-4663-a177-28ffe9d5f780" />
 
     <role role="Physician" description="Physician" uuid="1280cb6d-c291-46c8-8d3a-96dc33d199fc" />
 
@@ -65,6 +66,7 @@
     <role_privilege role="Physician" privilege="Get Locations" />
     <role_privilege role="Physician" privilege="Get Encounter Types" />
     <role_privilege role="Physician" privilege="Get Relationships" />
+    <role_privilege role="Physician" privilege="Get Concepts" />
 
     <user_role user_id="3000" role="Physician" />
     <user_role user_id="3001" role="Physician" />

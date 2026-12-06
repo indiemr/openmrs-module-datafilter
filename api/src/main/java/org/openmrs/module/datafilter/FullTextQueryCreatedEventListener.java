@@ -90,6 +90,12 @@ public class FullTextQueryCreatedEventListener implements ApplicationListener<Fu
 				continue;
 			}
 			
+			//Only apply filters registered for the class being searched, e.g. the drug filter must not be
+			//applied to a PersonName search and vice versa
+			if (registration.getTargetClasses() == null || !registration.getTargetClasses().contains(entityClass)) {
+				continue;
+			}
+			
 			if (CollectionUtils.isNotEmpty(registration.getParameters())) {
 				filterParamsMap.put(registration.getName(), new HashMap());
 			}

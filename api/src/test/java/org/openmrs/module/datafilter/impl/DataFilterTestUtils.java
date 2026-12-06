@@ -17,12 +17,14 @@ import static org.openmrs.module.datafilter.impl.ImplConstants.GP_ENC_TYPE_PRIV_
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_CONDITION;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_DIAGNOSIS;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_ENCOUNTER;
+import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_DRUG;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_OBS;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_PATIENT;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_PROVIDER;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_RELATIONSHIP;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_USER;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FILTER_NAME_VISIT;
+import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FULL_TEXT_FILTER_DRUG;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_BASED_FULL_TEXT_FILTER_PATIENT;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_LOCATION_FILTER_NAME;
 import static org.openmrs.module.datafilter.impl.ImplConstants.GP_PROGRAM_BASED_FILTER_NAME_PROVIDER;
@@ -39,6 +41,7 @@ public class DataFilterTestUtils {
 	public static void disableLocationFiltering() {
 		AdministrationService as = Context.getAdministrationService();
 		as.setGlobalProperty(GP_LOCATION_BASED_FULL_TEXT_FILTER_PATIENT, "true");
+		as.setGlobalProperty(GP_LOCATION_BASED_FULL_TEXT_FILTER_DRUG, "true");
 		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_PATIENT, "true");
 		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_VISIT, "true");
 		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_ENCOUNTER, "true");
@@ -48,6 +51,7 @@ public class DataFilterTestUtils {
 		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_DIAGNOSIS, "true");
 		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_CONDITION, "true");
 		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_RELATIONSHIP, "true");
+		as.setGlobalProperty(GP_LOCATION_BASED_FILTER_NAME_DRUG, "true");
 		as.setGlobalProperty(GP_LOCATION_FILTER_NAME, "true");
 		Context.flushSession();
 	}

@@ -178,5 +178,23 @@
                 "type": "string"
             }
         ]
+    },
+    {
+        "name": "datafilter_locationBasedDrugFilter",
+        "targetClasses": ["org.openmrs.Drug"],
+        "condition": "(drug_id NOT IN (
+                            SELECT datafilter_ebm.entity_identifier FROM datafilter_entity_basis_map datafilter_ebm
+                                WHERE datafilter_ebm.entity_type = 'org.openmrs.Drug')
+                       OR drug_id IN (
+                            SELECT datafilter_ebm2.entity_identifier FROM datafilter_entity_basis_map datafilter_ebm2
+                                WHERE datafilter_ebm2.entity_type = 'org.openmrs.Drug'
+                                AND datafilter_ebm2.basis_type = 'org.openmrs.Location'
+                                AND datafilter_ebm2.basis_identifier IN (:basisIds)))",
+        "parameters": [
+            {
+                "name": "basisIds",
+                "type": "string"
+            }
+        ]
     }
 ]
